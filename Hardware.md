@@ -9,7 +9,9 @@ the 3.3V VDC line of your Raspberry Pi. Putting 5V on your GPIO input lines will
 
 ![Schema](https://github.com/ramondeklein/energymeter/blob/master/images/schema.png)
 
-The LED and R2 are only useful for debugging purposes. Whenever a pulse is detected, then the LED flashes as well. If you don't need this functionality, then you can omit these parts.
+If you do not have the input pin connected to anything, it will float. It is undefined, because it is not connected to anything until you press a button or switch. It will probably change value a lot as a result of receiving mains interference. To get round this, we use a pull-up or a pull-down resistor. In this way, the default value of the input can be set. It is possible to have pull up/down resistors in hardware and using software. In hardware, a 10K resistor between the input channel and 3.3V (pull-up) or 0V (pull-down) is commonly used. Our R1 resistor is attached to the 3.3V, so we are using a pull-up. The [RPi.GPIO module](https://sourceforge.net/p/raspberry-gpio-python/wiki/Inputs/) allows you to configure the Broadcom SOC to do this in software:
+
+The LED and R2 are only useful for debugging purposes. Whenever a pulse is detected, then the LED flashes as well. If you don't need this functionality, then you can omit these parts (I would recommend it for debugging though).
 
 Resistor capacities:
 
@@ -24,6 +26,8 @@ You'll find other schematics that accomplish the same task and might look less c
 photo transistor into a digital signal. A Schmitt trigger has a built-in hysteresis preventing excessive pulses during the high/low transitions.
 
 If you use a reed switch to monitor a gas meter, then you can use a 10k&Omega; resistor. Make sure you test different orientations for your reed sensor, because the polarity matters. When you want to monitor two or more meters (i.e. energy and gas), then you can duplicate this schema. You could use a single 556 instead of two 555s if you like.
+
+I short-circuited my first reed sensor within 5 minutes. Fortunately, I ordered some spare parts, so I could continue. It seems they are pretty sensitive, so only (dis)connect the reed sensor when the power is switched off.
 
 
 ## Breadboard
